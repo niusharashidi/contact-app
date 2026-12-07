@@ -1,0 +1,8 @@
+{
+  "contacts": [
+    { "id": 1, "name": "سینا", "email": "sina.gh@gmail.com", "job": "", "phone": "" },
+    { "id": 2, "name": "محمد", "email": "mohammad.1388@gmail.com", "job": "", "phone": "" },
+    { "id": 3, "name": "سهراب", "email": "solhrab.rezabakhsh@gmail.com", "job": "", "phone": "" },
+    { "id": 4, "name": "پژمان جمشیدی", "email": "alcatraz98@gmail.com", "job": "", "phone": "" }
+  ]
+}
