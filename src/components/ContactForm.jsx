@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useMemo } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 import FormField from "./FormField";
-import { EMPTY_CONTACT, validateContact } from "../utils/validation";
+import { EMPTY_CONTACT, createContactSchema } from "../utils/contactSchema";
 
 const FIELDS = [
-  ["name", "نام و نام خانوادگی:", "text"],
-  ["email", "ایمیل:", "email"],
-  ["job", "شغل:", "text"],
-  ["phone", "تلفن همراه:", "tel"],
+  { name: "name", label: "نام و نام خانوادگی:" },
+  { name: "email", label: "ایمیل:", type: "email" },
+  { name: "job", label: "شغل:" },
+  { name: "phone", label: "تلفن همراه:", type: "tel" },
 ];
 
 export default function ContactForm({
@@ -16,40 +18,35 @@ export default function ContactForm({
   onSubmit,
   onBack,
 }) {
-  const [values, setValues] = useState(initial);
-  const [touched, setTouched] = useState({});
-
-  const errors = validateContact(values, contacts, editingId);
-  const changed = JSON.stringify(values) !== JSON.stringify(initial);
-  const canSubmit = Object.keys(errors).length === 0 && changed;
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (canSubmit) onSubmit(values);
-  };
+  const schema = useMemo(
+    () => createContactSchema(contacts, editingId),
+    [contacts, editingId],
+  );
+  const methods = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: initial,
+    mode: "onTouched",
+  });
+  const {
+    handleSubmit,
+    formState: { isValid, isDirty },
+  } = methods;
 
   return (
     <div className="page">
       <button className="icon-btn" onClick={onBack} title="لیست مخاطبین">
         📒
       </button>
-      <form className="form" onSubmit={handleSubmit}>
-        {FIELDS.map(([key, label, type]) => (
-          <FormField
-            key={key}
-            id={key}
-            label={label}
-            type={type}
-            value={values[key]}
-            error={touched[key] ? errors[key] : null}
-            onChange={(e) => setValues({ ...values, [key]: e.target.value })}
-            onBlur={() => setTouched({ ...touched, [key]: true })}
-          />
-        ))}
-        <button className="btn success big" disabled={!canSubmit}>
-          {editingId ? "اعمال تغییرات" : "افزودن"}
-        </button>
-      </form>
+      <FormProvider {...methods}>
+        <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+          {FIELDS.map((field) => (
+            <FormField key={field.name} {...field} />
+          ))}
+          <button className="btn success big" disabled={!isValid || !isDirty}>
+            {editingId ? "اعمال تغییرات" : "افزودن"}
+          </button>
+        </form>
+      </FormProvider>
     </div>
   );
 }
