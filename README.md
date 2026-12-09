@@ -1,77 +1,81 @@
-# اپلیکیشن مدیریت مخاطبین (Contact App)
+# Contact App
 
-اپلیکیشن مدیریت مخاطبین با **React** و **Vite** که داده‌ها را با **json-server** (به‌عنوان API ساختگی) ذخیره می‌کند. مدیریت state با معماری Flux (‏`useReducer` + Context API) انجام شده و فرم‌ها با **React Hook Form** و **Yup** ساخته شده‌اند.
+A contact manager built with **React** and **Vite**. Data is stored through **json-server** (a fake REST API), state is managed with a Flux-style architecture (`useReducer` + Context API), and forms are built with **React Hook Form** and **Yup**.
 
-## ✨ امکانات
+## Features
 
-- افزودن، ویرایش و حذف مخاطب
-- حذف گروهی مخاطبین
-- جستجو بر اساس نام و ایمیل
-- مدال تأیید برای همهٔ عملیات
-- اعتبارسنجی فرم با Yup (نام، ایمیل یکتا، شغل، تلفن همراه)
-- پیام موفقیت و خطا (Toast) و صفحهٔ خطا هنگام قطع بودن سرور
-- رابط کاربری راست‌به‌چپ، فونت وزیرمتن و طراحی ریسپانسیو
+- Add, edit and delete contacts
+- Bulk delete
+- Search by name or email
+- Confirmation modal for every action
+- Form validation with Yup (name, unique email, job, mobile phone)
+- Success and error toasts, plus an error screen when the server is unreachable
+- RTL interface, Vazirmatn font and responsive layout
 
-## 🛠 تکنولوژی‌ها
+## Tech Stack
 
-| بخش          | ابزار                             |
-| ------------ | --------------------------------- |
-| UI           | React, Vite                       |
-| مدیریت state | Context API + `useReducer` (Flux) |
-| فرم          | React Hook Form                   |
-| اعتبارسنجی   | Yup + `@hookform/resolvers`       |
-| API ساختگی   | json-server                       |
+| Area             | Tools                             |
+| ---------------- | --------------------------------- |
+| UI               | React, Vite                       |
+| State management | Context API + `useReducer` (Flux) |
+| Forms            | React Hook Form                   |
+| Validation       | Yup + `@hookform/resolvers`       |
+| Fake API         | json-server                       |
 
-## 🗂 ساختار پروژه
+## Project Structure
 
 ```
 src/
-├── api/          # فراخوانی‌های fetch به json-server
+├── api/          # fetch calls to json-server
 ├── components/   # ContactList, ContactItem, ContactForm, FormField, Modal, Toast, Toolbar
-├── context/      # reducer، Context ها و Provider
+├── context/      # reducer, contexts and provider
 ├── hooks/        # useToast, useConfirm
-├── utils/        # schema اعتبارسنجی Yup
+├── utils/        # Yup validation schema
 ├── App.jsx
 └── App.css
-db.json           # دیتابیس json-server
+db.json           # json-server database
 ```
 
-## 🔄 معماری Flux
+## Architecture
+
+Data flows in one direction:
 
 ```
-View → Action → dispatch → Reducer → State جدید → View
+View → Action → dispatch → Reducer → new State → View
 ```
 
-- `contactsReducer.js`: تابع خالص reducer و انواع action
-- `ContactsContext.jsx`: Provider، action creator های async که اول API را صدا می‌زنند و بعد `dispatch` می‌کنند
-- `useContacts.js`: هوک‌های `useContactsState` و `useContactsActions`
+- `contactsReducer.js`: pure reducer function and action types
+- `ContactsContext.jsx`: the provider and async action creators, which call the API first and then `dispatch`
+- `useContacts.js`: the `useContactsState` and `useContactsActions` hooks
 
-## 🚀 اجرا
+The state and the actions live in two separate contexts, so components that only need actions do not re-render when the state changes.
+
+## Getting Started
 
 ```bash
-git clone <repo-url>
-cd <project-folder>
+git clone https://github.com/niusharashidi/contact-app
+cd react-app
 npm install
 ```
 
-برنامه به دو ترمینال جدا نیاز دارد:
+The app needs two terminals:
 
 ```bash
-npm run server   # API روی http://localhost:3001
-npm run dev      # برنامه روی http://localhost:5173
+npm run server   # API at http://localhost:3001
+npm run dev      # app at http://localhost:5173
 ```
 
-> اگر `json-server` روشن نباشد، برنامه پیام خطا همراه دکمهٔ «تلاش مجدد» نشان می‌دهد.
+> If json-server is not running, the app shows an error message with a "Retry" button.
 
-## 🌿 نسخهٔ localStorage
+## Validation Rules
 
-برنچ `feature/local-storage` همین برنامه است، با این تفاوت که داده‌ها به‌جای API در `localStorage` ذخیره می‌شوند و نیازی به json-server نیست.
+| Field        | Rule                            |
+| ------------ | ------------------------------- |
+| Full name    | Required, at least 3 characters |
+| Email        | Required, valid format, unique  |
+| Job          | Optional, at most 50 characters |
+| Mobile phone | Optional, format `09xxxxxxxxx`  |
 
-## ✅ قوانین اعتبارسنجی
+## localStorage Version
 
-| فیلد               | قانون                       |
-| ------------------ | --------------------------- |
-| نام و نام خانوادگی | الزامی، حداقل ۳ حرف         |
-| ایمیل              | الزامی، معتبر، غیرتکراری    |
-| شغل                | اختیاری، حداکثر ۵۰ کاراکتر  |
-| تلفن همراه         | اختیاری، فرمت `09xxxxxxxxx` |
+The `feature/local-storage` branch is the same app, but stores data in `localStorage` instead of the API, so json-server is not needed.
