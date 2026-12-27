@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-// ask({ text, confirmLabel, danger, onConfirm }) opens the modal; onConfirm closes it automatically.
+// ask({ text, confirmLabel, danger, onConfirm }) مدال تأیید را باز می‌کند؛ با تأیید، مدال بسته و onConfirm اجرا می‌شود.
 export default function useConfirm() {
   const [config, setConfig] = useState(null);
   const close = useCallback(() => setConfig(null), []);

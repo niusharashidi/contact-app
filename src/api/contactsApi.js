@@ -1,47 +1,19 @@
-// Drop-in replacement for src/api/contactsApi.js (same async interface) -> data lives in localStorage.
-const KEY = "contacts";
-const SEED = [
-  { id: 1, name: "سینا", email: "sina.gh@gmail.com", job: "", phone: "" },
-  { id: 2, name: "محمد", email: "mohammad.1388@gmail.com", job: "", phone: "" },
-  {
-    id: 3,
-    name: "سهراب",
-    email: "solhrab.rezabakhsh@gmail.com",
-    job: "",
-    phone: "",
-  },
-  {
-    id: 4,
-    name: "پژمان جمشیدی",
-    email: "alcatraz98@gmail.com",
-    job: "",
-    phone: "",
-  },
-];
+// ارتباط با json-server؛ همهٔ توابع Promise برمی‌گردانند.
+const BASE_URL = "http://localhost:3001/contacts";
 
-const read = () => {
-  try {
-    return JSON.parse(localStorage.getItem(KEY)) || SEED;
-  } catch {
-    return SEED;
-  }
-};
-const write = (items) => localStorage.setItem(KEY, JSON.stringify(items));
+async function request(url = BASE_URL, options) {
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return res.status === 204 ? null : res.json();
+}
 
-export const getContacts = async () => read();
-
-export const createContact = async (data) => {
-  const contact = { ...data, id: Date.now() };
-  write([...read(), contact]);
-  return contact;
-};
-
-export const updateContact = async (id, data) => {
-  const items = read();
-  const updated = { ...items.find((c) => c.id === id), ...data };
-  write(items.map((c) => (c.id === id ? updated : c)));
-  return updated;
-};
-
-export const deleteContact = async (id) =>
-  write(read().filter((c) => c.id !== id));
+export const getContacts = () => request();
+export const createContact = (data) =>
+  request(BASE_URL, { method: "POST", body: JSON.stringify(data) });
+export const updateContact = (id, data) =>
+  request(`${BASE_URL}/${id}`, { method: "PATCH", body: JSON.stringify(data) });
+export const deleteContact = (id) =>
+  request(`${BASE_URL}/${id}`, { method: "DELETE" });

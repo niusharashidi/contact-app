@@ -18,11 +18,16 @@ export function ContactsProvider({ children }) {
     }
   }, []);
 
+  // همگام‌سازی بی‌صدا با سرور (بدون صفحهٔ loading)
+  const refreshContacts = useCallback(async () => {
+    dispatch({ type: ACTIONS.FETCH_SUCCESS, payload: await api.getContacts() });
+  }, []);
+
   useEffect(() => {
     loadContacts();
   }, [loadContacts]);
 
-  // Action creators: talk to the API first, then dispatch. Errors propagate to the caller.
+  // Action creator ها: اول API، بعد dispatch. خطاها به فراخوان پرتاب می‌شوند.
   const actions = useMemo(
     () => ({
       loadContacts,
@@ -37,11 +42,20 @@ export function ContactsProvider({ children }) {
           payload: await api.updateContact(id, values),
         }),
       removeContacts: async (ids) => {
-        await Promise.all(ids.map(api.deleteContact));
+        const results = await Promise.allSettled(ids.map(api.deleteContact));
+        if (results.some((r) => r.status === "rejected")) {
+          // ممکن است بعضی حذف‌ها روی سرور انجام شده باشند، پس state محلی قابل اعتماد نیست.
+          try {
+            await refreshContacts();
+          } catch {
+            /* سرور در دسترس نیست: state فعلی می‌ماند */
+          }
+          throw new Error("Some contacts could not be deleted");
+        }
         dispatch({ type: ACTIONS.REMOVE, payload: ids });
       },
     }),
-    [loadContacts],
+    [loadContacts, refreshContacts],
   );
 
   return (

@@ -1,4 +1,4 @@
-// Flux: View -> Action -> dispatch -> Reducer -> new State -> View
+// معماری Flux: View → Action → dispatch → Reducer → State جدید → View
 export const ACTIONS = {
   FETCH_START: "FETCH_START",
   FETCH_SUCCESS: "FETCH_SUCCESS",

@@ -14,13 +14,13 @@ A contact manager built with **React** and **Vite**. Data is stored through **js
 
 ## Tech Stack
 
-| Area             | Tools                             |
-| ---------------- | --------------------------------- |
-| UI               | React, Vite                       |
+| Area | Tools |
+| --- | --- |
+| UI | React, Vite |
 | State management | Context API + `useReducer` (Flux) |
-| Forms            | React Hook Form                   |
-| Validation       | Yup + `@hookform/resolvers`       |
-| Fake API         | json-server                       |
+| Forms | React Hook Form |
+| Validation | Yup + `@hookform/resolvers` |
+| Fake API | json-server |
 
 ## Project Structure
 
@@ -53,8 +53,8 @@ The state and the actions live in two separate contexts, so components that only
 ## Getting Started
 
 ```bash
-git clone https://github.com/niusharashidi/contact-app
-cd react-app
+git clone <repo-url>
+cd <project-folder>
 npm install
 ```
 
@@ -69,12 +69,13 @@ npm run dev      # app at http://localhost:5173
 
 ## Validation Rules
 
-| Field        | Rule                            |
-| ------------ | ------------------------------- |
-| Full name    | Required, at least 3 characters |
-| Email        | Required, valid format, unique  |
-| Job          | Optional, at most 50 characters |
-| Mobile phone | Optional, format `09xxxxxxxxx`  |
+| Field | Rule |
+| --- | --- |
+| First name | Required, at least 2 characters |
+| Last name | Optional, at most 40 characters |
+| Email | Required, valid format, unique |
+| Job | Optional, at most 50 characters |
+| Mobile phone | Optional, format `09xxxxxxxxx` |
 
 ## localStorage Version
 

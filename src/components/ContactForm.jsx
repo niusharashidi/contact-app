@@ -1,14 +1,19 @@
 import { useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import PageHeader from "./PageHeader";
 import FormField from "./FormField";
-import { EMPTY_CONTACT, createContactSchema } from "../utils/contactSchema";
+import Button from "./ui/Button";
+import { EMPTY_CONTACT } from "../utils/contact";
+import { createContactSchema } from "../utils/contactSchema";
+import styles from "./ContactForm.module.css";
 
 const FIELDS = [
-  { name: "name", label: "نام و نام خانوادگی:" },
-  { name: "email", label: "ایمیل:", type: "email" },
-  { name: "job", label: "شغل:" },
-  { name: "phone", label: "تلفن همراه:", type: "tel" },
+  { name: "firstName", label: "👤 نام" },
+  { name: "lastName", label: "👥 نام خانوادگی" },
+  { name: "email", label: "✉️ ایمیل", type: "email" },
+  { name: "job", label: "💼 شغل" },
+  { name: "phone", label: "📱 تلفن همراه", type: "tel" },
 ];
 
 export default function ContactForm({
@@ -33,18 +38,23 @@ export default function ContactForm({
   } = methods;
 
   return (
-    <div className="page">
-      <button className="icon-btn" onClick={onBack} title="لیست مخاطبین">
-        📒
-      </button>
+    <div className={styles.page}>
+      <PageHeader
+        title={editingId ? "✏️ ویرایش مخاطب" : "➕ افزودن مخاطب"}
+        onBack={onBack}
+      />
       <FormProvider {...methods}>
-        <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <form
+          className={styles.form}
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+        >
           {FIELDS.map((field) => (
             <FormField key={field.name} {...field} />
           ))}
-          <button className="btn success big" disabled={!isValid || !isDirty}>
-            {editingId ? "اعمال تغییرات" : "افزودن"}
-          </button>
+          <Button type="submit" variant="brand" disabled={!isValid || !isDirty}>
+            {editingId ? "💾 اعمال تغییرات" : "✅ افزودن"}
+          </Button>
         </form>
       </FormProvider>
     </div>

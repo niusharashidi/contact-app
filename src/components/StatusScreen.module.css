@@ -1,0 +1,13 @@
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 96px 24px;
+  text-align: center;
+  color: var(--c1);
+  font-size: 1.05rem;
+}
+.icon {
+  font-size: 3rem;
+}

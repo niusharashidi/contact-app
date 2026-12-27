@@ -1,0 +1,103 @@
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--c3);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+  transition: var(--t);
+}
+.selected {
+  background: var(--b5);
+  border-color: var(--b3);
+  border-inline-start-color: var(--b2);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, var(--c3), var(--b2));
+}
+.info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--c1);
+}
+.email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: right;
+  font-size: 0.9rem;
+  color: var(--b1);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox {
+  width: 26px;
+  height: 26px;
+  accent-color: var(--b2);
+  cursor: pointer;
+}
+/* موبایل: منوی ویرایش و حذف در ردیف جدید و تمام‌عرض باز می‌شود */
+.open .actions {
+  grid-column: 1 / -1;
+}
+.open .menuBtn {
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .item {
+    gap: 16px;
+    padding: 16px 20px;
+  }
+  .info {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .name {
+    flex: 1;
+  }
+  .email {
+    flex: 1.5;
+    text-align: left;
+  }
+  .open .actions {
+    grid-column: auto;
+  }
+  .open .menuBtn {
+    flex: none;
+  }
+}
+@media (hover: hover) {
+  .item:hover {
+    border-inline-start-color: var(--b2);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+}
