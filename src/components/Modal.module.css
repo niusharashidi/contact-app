@@ -39,7 +39,6 @@
   color: var(--c1);
   font-weight: 500;
 }
-/* موبایل: دکمهٔ اصلی پایین و نزدیک انگشت */
 .actions {
   display: flex;
   flex-direction: column-reverse;

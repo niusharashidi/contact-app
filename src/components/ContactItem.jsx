@@ -16,7 +16,6 @@ export default function ContactItem({
   const fullName = getFullName(contact);
   const initial = [...contact.firstName.trim()][0] ?? "👤";
 
-  // در حالت انتخاب گروهی، کلیک روی کل کارت مخاطب را انتخاب می‌کند.
   const handleClick = (e) =>
     selectMode && e.target.tagName !== "INPUT" && onSelect();
 
@@ -33,7 +32,9 @@ export default function ContactItem({
         {initial}
       </span>
       <div className={styles.info}>
-        <span className={styles.name}>{fullName}</span>
+        <span className={styles.name} dir="auto">
+          {fullName}
+        </span>
         <span className={styles.email}>{contact.email}</span>
       </div>
       <span className={styles.actions}>
@@ -41,32 +42,32 @@ export default function ContactItem({
           <input
             className={styles.checkbox}
             type="checkbox"
-            aria-label={`انتخاب ${fullName}`}
+            aria-label={`Select ${fullName}`}
             checked={selected}
             onChange={onSelect}
           />
         ) : menuOpen ? (
           <>
             <Button variant="soft" className={styles.menuBtn} onClick={onEdit}>
-              ✏️ ویرایش
+              ✏️ Edit
             </Button>
             <Button
               variant="danger"
               className={styles.menuBtn}
               onClick={onDelete}
             >
-              🗑️ حذف
+              🗑️ Delete
             </Button>
             <Button
               variant="plain"
-              aria-label="بستن منو"
+              aria-label="Close menu"
               onClick={onToggleMenu}
             >
               ✖️
             </Button>
           </>
         ) : (
-          <Button variant="plain" aria-label="گزینه‌ها" onClick={onToggleMenu}>
+          <Button variant="plain" aria-label="Options" onClick={onToggleMenu}>
             ⚙️
           </Button>
         )}

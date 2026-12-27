@@ -1,8 +1,7 @@
 import { useContactsActions } from "../context/useContacts";
 
-const SERVER_ERROR = "خطا در ارتباط با سرور. دوباره تلاش کنید.";
+const SERVER_ERROR = "Server error. Please try again.";
 
-// زنجیرهٔ «مدال تأیید ← عملیات روی API ← پیام موفقیت یا خطا» برای افزودن، ویرایش و حذف
 export default function useContactHandlers({ ask, notify, editing, onSaved }) {
   const { addContact, updateContact, removeContacts } = useContactsActions();
 
@@ -19,9 +18,9 @@ export default function useContactHandlers({ ask, notify, editing, onSaved }) {
     const isEdit = Boolean(editing);
     ask({
       text: isEdit
-        ? "شما درحال تغییر اطلاعات این مخاطب هستید."
-        : "شما در حال افزودن مخاطب جدید هستید.",
-      confirmLabel: isEdit ? "اعمال تغییرات" : "افزودن",
+        ? "You are about to change this contact's information."
+        : "You are about to add a new contact.",
+      confirmLabel: isEdit ? "Save changes" : "Add contact",
       onConfirm: () =>
         run(
           async () => {
@@ -29,27 +28,29 @@ export default function useContactHandlers({ ask, notify, editing, onSaved }) {
             else await addContact(values);
             onSaved();
           },
-          isEdit ? "تغییرات با موفقیت اعمال شد." : "مخاطب با موفقیت افزوده شد.",
+          isEdit
+            ? "Changes saved successfully."
+            : "Contact added successfully.",
         ),
     });
   };
 
   const remove = (id, done) =>
     ask({
-      text: "شما در حال حذف یکی از مخاطبینتان هستید!",
-      confirmLabel: "حذف",
+      text: "You are about to delete a contact!",
+      confirmLabel: "Delete",
       danger: true,
       onConfirm: () =>
         run(async () => {
           await removeContacts([id]);
           done();
-        }, "مخاطب حذف شد."),
+        }, "Contact deleted."),
     });
 
   const removeMany = (ids, done) =>
     ask({
-      text: `شما در حال حذف ${ids.length} مخاطب هستید!`,
-      confirmLabel: "حذف",
+      text: `You are about to delete ${ids.length} ${ids.length === 1 ? "contact" : "contacts"}!`,
+      confirmLabel: "Delete",
       danger: true,
       onConfirm: () =>
         run(
@@ -58,10 +59,10 @@ export default function useContactHandlers({ ask, notify, editing, onSaved }) {
               await removeContacts(ids);
             } finally {
               done();
-            } // حتی با خطا از حالت انتخاب خارج می‌شویم
+            }
           },
-          "مخاطبین انتخاب‌شده حذف شدند.",
-          "حذف همهٔ مخاطبین ممکن نشد؛ لیست از سرور به‌روزرسانی شد.",
+          "Selected contacts deleted.",
+          "Some contacts could not be deleted; the list was refreshed from the server.",
         ),
     });
 

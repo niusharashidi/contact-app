@@ -9,11 +9,11 @@ import { createContactSchema } from "../utils/contactSchema";
 import styles from "./ContactForm.module.css";
 
 const FIELDS = [
-  { name: "firstName", label: "👤 نام" },
-  { name: "lastName", label: "👥 نام خانوادگی" },
-  { name: "email", label: "✉️ ایمیل", type: "email" },
-  { name: "job", label: "💼 شغل" },
-  { name: "phone", label: "📱 تلفن همراه", type: "tel" },
+  { name: "firstName", label: "👤 First name" },
+  { name: "lastName", label: "👥 Last name" },
+  { name: "email", label: "✉️ Email", type: "email" },
+  { name: "job", label: "💼 Job" },
+  { name: "phone", label: "📱 Mobile phone", type: "tel" },
 ];
 
 export default function ContactForm({
@@ -40,7 +40,7 @@ export default function ContactForm({
   return (
     <div className={styles.page}>
       <PageHeader
-        title={editingId ? "✏️ ویرایش مخاطب" : "➕ افزودن مخاطب"}
+        title={editingId ? "Edit contact" : "Add contact"}
         onBack={onBack}
       />
       <FormProvider {...methods}>
@@ -53,7 +53,7 @@ export default function ContactForm({
             <FormField key={field.name} {...field} />
           ))}
           <Button type="submit" variant="brand" disabled={!isValid || !isDirty}>
-            {editingId ? "💾 اعمال تغییرات" : "✅ افزودن"}
+            {editingId ? "💾 Save changes" : "✅ Add contact"}
           </Button>
         </form>
       </FormProvider>

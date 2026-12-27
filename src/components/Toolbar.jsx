@@ -11,25 +11,25 @@ export default function Toolbar({
   onDeleteSelected,
   onAdd,
 }) {
-  const selectLabel = selectMode ? "لغو انتخاب" : "انتخاب گروهی";
+  const selectLabel = selectMode ? "Cancel selection" : "Select multiple";
   return (
     <div className={styles.toolbar}>
       <label htmlFor="search" className="sr-only">
-        جستجو در مخاطبین
+        Search contacts
       </label>
       <Input
-        className={styles.search}
         id="search"
         type="search"
         autoComplete="off"
+        className={styles.search}
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
-        placeholder="🔍 جستجوی نام، نام خانوادگی یا ایمیل..."
+        placeholder="🔍 Search by name or email..."
       />
       <div className={styles.actions}>
         <Button
-          variant="icon"
           key={selectMode ? "cancel" : "select"}
+          variant="icon"
           aria-label={selectLabel}
           title={selectLabel}
           onClick={onToggleSelect}
@@ -43,16 +43,16 @@ export default function Toolbar({
             disabled={!selectedCount}
             onClick={onDeleteSelected}
           >
-            🗑️ حذف ({selectedCount})
+            🗑️ Delete ({selectedCount})
           </Button>
         ) : (
           <Button
             variant="fab"
-            aria-label="افزودن مخاطب"
-            title="افزودن مخاطب"
+            aria-label="Add contact"
+            title="Add contact"
             onClick={onAdd}
           >
-            ➕
+            <span className={styles.plus} aria-hidden="true" />
           </Button>
         )}
       </div>

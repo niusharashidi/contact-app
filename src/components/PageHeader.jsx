@@ -1,23 +1,20 @@
 import Button from "./ui/Button";
 import styles from "./PageHeader.module.css";
 
-export default function PageHeader({ title, count, onBack }) {
+export default function PageHeader({ title, onBack }) {
   return (
     <header className={styles.header}>
       {onBack && (
         <Button
           variant="icon"
           onClick={onBack}
-          aria-label="بازگشت به لیست"
-          title="بازگشت به لیست"
+          aria-label="Back to list"
+          title="Back to list"
         >
           📒
         </Button>
       )}
       <h1 className={styles.title}>{title}</h1>
-      {count !== undefined && (
-        <span className={styles.count}>{count} مخاطب</span>
-      )}
     </header>
   );
 }

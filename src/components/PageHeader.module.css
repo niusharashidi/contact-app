@@ -6,20 +6,12 @@
 }
 .title {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.6rem;
+  font-weight: 800;
   color: var(--c1);
-}
-.count {
-  margin-inline-start: auto;
-  padding: 4px 14px;
-  border-radius: var(--r);
-  background: var(--b4);
-  color: var(--b1);
-  font-size: 0.85rem;
-  font-weight: 500;
 }
 @media (min-width: 640px) {
   .title {
-    font-size: 1.7rem;
+    font-size: 2rem;
   }
 }

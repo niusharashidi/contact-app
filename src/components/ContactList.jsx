@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
-import PageHeader from "./PageHeader";
+import Hero from "./Hero";
 import Toolbar from "./Toolbar";
 import ContactItem from "./ContactItem";
 import { matchesQuery } from "../utils/search";
 import styles from "./ContactList.module.css";
 
-// state مربوط به UI لیست: متن جستجو، حالت انتخاب گروهی، انتخاب‌شده‌ها و منوی باز
 export default function ContactList({
   contacts,
   onAdd,
@@ -22,6 +21,11 @@ export default function ContactList({
     () => contacts.filter((c) => matchesQuery(c, query)),
     [contacts, query],
   );
+  const noun = contacts.length === 1 ? "contact" : "contacts";
+  const countLabel =
+    filtered.length === contacts.length
+      ? `${contacts.length} ${noun}`
+      : `${filtered.length} of ${contacts.length} ${noun}`;
 
   const exitSelectMode = () => {
     setSelectMode(false);
@@ -39,7 +43,7 @@ export default function ContactList({
 
   return (
     <div className={styles.page}>
-      <PageHeader title="📇 مخاطبین" count={contacts.length} />
+      <Hero />
       <Toolbar
         query={query}
         onQueryChange={setQuery}
@@ -49,12 +53,13 @@ export default function ContactList({
         onDeleteSelected={() => onDeleteMany(selected, exitSelectMode)}
         onAdd={onAdd}
       />
+      <p className={styles.count}>{countLabel}</p>
       <ul className={styles.list}>
         {filtered.length === 0 && (
           <li className={styles.empty}>
             🔍
             <br />
-            مخاطبی یافت نشد.
+            No contacts found.
           </li>
         )}
         {filtered.map((c) => (

@@ -13,7 +13,7 @@
   font-weight: 500;
   cursor: pointer;
   transition: var(--t);
-  animation: appear 0.2s ease-in-out;
+  animation: appear 0.2s ease-in-out; /* ورود نرم دکمه‌هایی که تازه ظاهر می‌شوند */
 }
 .btn:hover:not(:disabled) {
   transform: translateY(-2px);
@@ -95,7 +95,7 @@
 .fab {
   position: fixed;
   z-index: 4;
-  left: 20px;
+  right: 20px;
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   width: 60px;
   height: 60px;
@@ -112,28 +112,16 @@
     align-self: center;
     padding: 14px 56px;
   }
-  .fab {
-    position: static;
-    width: 48px;
-    height: 48px;
-    font-size: 1.3rem;
-    background: var(--c8);
-    border: 1.5px solid var(--c4);
-    box-shadow: var(--shadow-sm);
-  }
-  .fab:hover:not(:disabled) {
-    background: var(--c6);
-    border-color: var(--c3);
-  }
-}
-@media (hover: none) {
-  .btn:hover:not(:disabled) {
-    transform: none;
-  }
+
 }
 @keyframes appear {
   from {
     opacity: 0;
     transform: scale(0.85);
+  }
+}
+@media (hover: none) {
+  .btn:hover:not(:disabled) {
+    transform: none;
   }
 }

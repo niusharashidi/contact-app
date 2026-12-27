@@ -5,7 +5,7 @@ export default function Toast({ message, onClose }) {
   return (
     <div className={styles.toast} role="status">
       <span>ℹ️ {message}</span>
-      <button className={styles.close} onClick={onClose} aria-label="بستن">
+      <button className={styles.close} onClick={onClose} aria-label="Close">
         ❌
       </button>
     </div>

@@ -1,25 +1,24 @@
 import * as yup from "yup";
 
-// schema برای هر نمونه از فرم ساخته می‌شود، چون قانون یکتا بودن ایمیل به لیست فعلی مخاطبین نیاز دارد.
 export function createContactSchema(contacts, editingId) {
   return yup.object({
     firstName: yup
       .string()
       .trim()
-      .required("نام الزامی است.")
-      .min(2, "نام باید حداقل ۲ حرف باشد."),
+      .required("First name is required.")
+      .min(2, "First name must be at least 2 characters."),
     lastName: yup
       .string()
       .trim()
-      .max(40, "نام خانوادگی نباید بیشتر از ۴۰ کاراکتر باشد."),
+      .max(40, "Last name must be at most 40 characters."),
     email: yup
       .string()
       .trim()
-      .required("ایمیل الزامی است.")
-      .email("ایمیل معتبر نیست.")
+      .required("Email is required.")
+      .email("Enter a valid email address.")
       .test(
         "unique-email",
-        "این ایمیل قبلاً ثبت شده است.",
+        "This email is already in use.",
         (value) =>
           !contacts.some(
             (c) =>
@@ -27,12 +26,12 @@ export function createContactSchema(contacts, editingId) {
               c.id !== editingId,
           ),
       ),
-    job: yup.string().trim().max(50, "شغل نباید بیشتر از ۵۰ کاراکتر باشد."),
+    job: yup.string().trim().max(50, "Job must be at most 50 characters."),
     phone: yup
       .string()
       .trim()
       .matches(/^09\d{9}$/, {
-        message: "شماره باید مانند 09120123435 باشد.",
+        message: "Use the format 09120123435.",
         excludeEmptyString: true,
       }),
   });

@@ -11,7 +11,6 @@ import useConfirm from "./hooks/useConfirm";
 import useContactHandlers from "./hooks/useContactHandlers";
 import { toFormValues } from "./utils/contact";
 
-// App فقط هماهنگ‌کننده است: انتخاب صفحه (لیست یا فرم) و اتصال بخش‌های اصلی.
 function AppContent() {
   const { items: contacts, status } = useContactsState();
   const { loadContacts } = useContactsActions();
@@ -59,9 +58,7 @@ function AppContent() {
 export default function App() {
   return (
     <ContactsProvider>
-      <div dir="rtl">
-        <AppContent />
-      </div>
+      <AppContent />
     </ContactsProvider>
   );
 }

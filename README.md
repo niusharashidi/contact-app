@@ -10,7 +10,7 @@ A mobile-first contact manager built with **React** and **Vite**. Data is stored
 - Confirmation modal for every action
 - Form validation with Yup (first name, last name, unique email, job, mobile phone)
 - Success and error toasts, plus an error screen when the server is unreachable
-- Mobile-first responsive layout with an RTL interface and the Vazirmatn font
+- Mobile-first responsive layout with a clean English (LTR) interface
 
 ## Tech Stack
 

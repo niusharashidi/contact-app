@@ -5,8 +5,8 @@
   gap: 12px;
   padding: 14px;
   background: var(--white);
-  border: 1px solid var(--line);
-  border-inline-start: 5px solid var(--c3);
+  border: 2px solid var(--line);
+  border-inline-start: 7px solid var(--c3);
   border-radius: var(--r);
   box-shadow: var(--shadow-sm);
   transition: var(--t);
@@ -44,8 +44,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  direction: ltr;
-  text-align: right;
+  text-align: left;
   font-size: 0.9rem;
   color: var(--b1);
 }
@@ -54,14 +53,12 @@
   align-items: center;
   gap: 8px;
 }
-
 .checkbox {
   width: 26px;
   height: 26px;
   accent-color: var(--b2);
   cursor: pointer;
 }
-/* موبایل: منوی ویرایش و حذف در ردیف جدید و تمام‌عرض باز می‌شود */
 .open .actions {
   grid-column: 1 / -1;
 }

@@ -9,7 +9,6 @@ export default function Modal({
   onConfirm,
   onCancel,
 }) {
-  // بستن با کلید Escape
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onCancel();
     window.addEventListener("keydown", onKey);
@@ -28,13 +27,13 @@ export default function Modal({
           {danger ? "⚠️" : "📝"}
         </div>
         <p className={styles.text}>{text}</p>
-        <p>آیا مطمئن هستید؟</p>
+        <p>Are you sure?</p>
         <div className={styles.actions}>
           <Button variant={danger ? "danger" : "primary"} onClick={onConfirm}>
             {confirmLabel}
           </Button>
           <Button variant="ghost" onClick={onCancel}>
-            انصراف
+            Cancel
           </Button>
         </div>
       </div>
