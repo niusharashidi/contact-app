@@ -5,41 +5,24 @@ import ContactItem from "./ContactItem";
 import { matchesQuery } from "../utils/search";
 import styles from "./ContactList.module.css";
 
-export default function ContactList({
-  contacts,
-  onAdd,
-  onEdit,
-  onDelete,
-  onDeleteMany,
-}) {
+// state مربوط به UI لیست: متن جستجو، حالت انتخاب گروهی، انتخاب‌شده‌ها و منوی باز
+export default function ContactList({ contacts, onAdd, onEdit, onDelete, onDeleteMany }) {
   const [query, setQuery] = useState("");
   const [openMenuId, setOpenMenuId] = useState(null);
   const [selectMode, setSelectMode] = useState(false);
   const [selected, setSelected] = useState([]);
 
-  const filtered = useMemo(
-    () => contacts.filter((c) => matchesQuery(c, query)),
-    [contacts, query],
-  );
+  const filtered = useMemo(() => contacts.filter((c) => matchesQuery(c, query)), [contacts, query]);
   const noun = contacts.length === 1 ? "contact" : "contacts";
-  const countLabel =
-    filtered.length === contacts.length
-      ? `${contacts.length} ${noun}`
-      : `${filtered.length} of ${contacts.length} ${noun}`;
+  const countLabel = filtered.length === contacts.length ? `${contacts.length} ${noun}` : `${filtered.length} of ${contacts.length} ${noun}`;
 
-  const exitSelectMode = () => {
-    setSelectMode(false);
-    setSelected([]);
-  };
+  const exitSelectMode = () => { setSelectMode(false); setSelected([]); };
   const toggleSelectMode = () => {
     setOpenMenuId(null);
     if (selectMode) exitSelectMode();
     else setSelectMode(true);
   };
-  const toggleSelected = (id) =>
-    setSelected((s) =>
-      s.includes(id) ? s.filter((x) => x !== id) : [...s, id],
-    );
+  const toggleSelected = (id) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   return (
     <div className={styles.page}>
@@ -55,13 +38,7 @@ export default function ContactList({
       />
       <p className={styles.count}>{countLabel}</p>
       <ul className={styles.list}>
-        {filtered.length === 0 && (
-          <li className={styles.empty}>
-            🔍
-            <br />
-            No contacts found.
-          </li>
-        )}
+        {filtered.length === 0 && <li className={styles.empty}>No contacts found.</li>}
         {filtered.map((c) => (
           <ContactItem
             key={c.id}
@@ -70,9 +47,7 @@ export default function ContactList({
             selected={selected.includes(c.id)}
             menuOpen={openMenuId === c.id}
             onSelect={() => toggleSelected(c.id)}
-            onToggleMenu={() =>
-              setOpenMenuId(openMenuId === c.id ? null : c.id)
-            }
+            onToggleMenu={() => setOpenMenuId(openMenuId === c.id ? null : c.id)}
             onEdit={() => onEdit(c)}
             onDelete={() => onDelete(c.id, () => setOpenMenuId(null))}
           />

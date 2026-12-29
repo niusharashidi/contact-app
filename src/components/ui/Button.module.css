@@ -1,127 +1,20 @@
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 10px 20px;
-  border: 1.5px solid transparent;
-  border-radius: var(--r);
-  box-shadow: var(--shadow-sm);
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: var(--t);
-  animation: appear 0.2s ease-in-out; /* ورود نرم دکمه‌هایی که تازه ظاهر می‌شوند */
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 10px 20px; border: none; border-radius: var(--r);
+  color: var(--white); background: linear-gradient(135deg, var(--c2), var(--b2)); box-shadow: var(--shadow-sm);
+  font-family: inherit; font-size: .95rem; font-weight: 500; cursor: pointer;
+  transition: var(--t); animation: appear 0.2s ease-in-out;
 }
-.btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-.btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  box-shadow: none;
-}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow); filter: brightness(1.08); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 
-.primary {
-  background: var(--b2);
-  color: var(--white);
-}
-.primary:hover:not(:disabled) {
-  background: var(--b1);
-}
-.danger {
-  background: var(--c2);
-  color: var(--white);
-}
-.danger:hover:not(:disabled) {
-  background: var(--c1);
-}
-.soft {
-  background: var(--b4);
-  color: var(--b1);
-  border-color: var(--b3);
-}
-.soft:hover:not(:disabled) {
-  background: var(--b3);
-}
-.ghost {
-  background: var(--white);
-  color: var(--muted);
-  border-color: var(--line);
-}
-.ghost:hover:not(:disabled) {
-  background: var(--c8);
-  color: var(--c1);
-  border-color: var(--c5);
-}
-.brand {
-  width: 100%;
-  min-height: 52px;
-  margin-top: 8px;
-  font-size: 1.05rem;
-  color: var(--white);
-  background: linear-gradient(90deg, var(--c2), var(--b2));
-}
-.icon {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  font-size: 1.3rem;
-  background: var(--c8);
-  border-color: var(--c4);
-}
-.icon:hover:not(:disabled) {
-  background: var(--c6);
-  border-color: var(--c3);
-}
-.plain {
-  width: 44px;
-  padding: 0;
-  font-size: 1.2rem;
-  background: transparent;
-  box-shadow: none;
-}
-.plain:hover:not(:disabled) {
-  background: var(--c7);
-  box-shadow: none;
-}
-/* موبایل: دکمهٔ شناور گوشهٔ صفحه */
-.fab {
-  position: fixed;
-  z-index: 4;
-  right: 20px;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  width: 60px;
-  height: 60px;
-  padding: 0;
-  font-size: 1.6rem;
-  border: none;
-  background: linear-gradient(135deg, var(--c2), var(--b2));
-  box-shadow: var(--shadow-lg);
-}
+/* همهٔ دکمه‌ها یک رنگ دارند؛ variant ها فقط شکل و اندازه را عوض می‌کنند */
+.brand { width: 100%; min-height: 52px; margin-top: 8px; font-size: 1.05rem; }
+.icon { width: 48px; height: 48px; padding: 0; }
+.plain { width: 40px; min-height: 40px; padding: 0; }
+.fab { position: fixed; z-index: 4; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 60px; height: 60px; padding: 0; box-shadow: var(--shadow-lg); }
 
-@media (min-width: 640px) {
-  .brand {
-    width: auto;
-    align-self: center;
-    padding: 14px 56px;
-  }
-
-}
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-}
-@media (hover: none) {
-  .btn:hover:not(:disabled) {
-    transform: none;
-  }
-}
+@keyframes appear { from { opacity: 0; transform: scale(0.85); } }
+@media (min-width: 640px) { .brand { width: auto; align-self: center; padding: 14px 56px; } }
+@media (hover: none) { .btn:hover:not(:disabled) { transform: none; filter: none; } }

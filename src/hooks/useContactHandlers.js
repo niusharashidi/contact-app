@@ -2,24 +2,23 @@ import { useContactsActions } from "../context/useContacts";
 
 const SERVER_ERROR = "Server error. Please try again.";
 
+// زنجیرهٔ «مدال تأیید ← عملیات روی API ← پیام موفقیت یا خطا» برای افزودن، ویرایش و حذف
 export default function useContactHandlers({ ask, notify, editing, onSaved }) {
   const { addContact, updateContact, removeContacts } = useContactsActions();
 
   const run = async (action, success, error = SERVER_ERROR) => {
     try {
       await action();
-      notify(`✅ ${success}`);
+      notify(success);
     } catch {
-      notify(`⚠️ ${error}`);
+      notify(error);
     }
   };
 
   const save = (values) => {
     const isEdit = Boolean(editing);
     ask({
-      text: isEdit
-        ? "You are about to change this contact's information."
-        : "You are about to add a new contact.",
+      text: isEdit ? "You are about to change this contact's information." : "You are about to add a new contact.",
       confirmLabel: isEdit ? "Save changes" : "Add contact",
       onConfirm: () =>
         run(
@@ -28,9 +27,7 @@ export default function useContactHandlers({ ask, notify, editing, onSaved }) {
             else await addContact(values);
             onSaved();
           },
-          isEdit
-            ? "Changes saved successfully."
-            : "Contact added successfully.",
+          isEdit ? "Changes saved successfully." : "Contact added successfully."
         ),
     });
   };
@@ -40,11 +37,7 @@ export default function useContactHandlers({ ask, notify, editing, onSaved }) {
       text: "You are about to delete a contact!",
       confirmLabel: "Delete",
       danger: true,
-      onConfirm: () =>
-        run(async () => {
-          await removeContacts([id]);
-          done();
-        }, "Contact deleted."),
+      onConfirm: () => run(async () => { await removeContacts([id]); done(); }, "Contact deleted."),
     });
 
   const removeMany = (ids, done) =>
@@ -55,14 +48,10 @@ export default function useContactHandlers({ ask, notify, editing, onSaved }) {
       onConfirm: () =>
         run(
           async () => {
-            try {
-              await removeContacts(ids);
-            } finally {
-              done();
-            }
+            try { await removeContacts(ids); } finally { done(); } // حتی با خطا از حالت انتخاب خارج می‌شویم
           },
           "Selected contacts deleted.",
-          "Some contacts could not be deleted; the list was refreshed from the server.",
+          "Some contacts could not be deleted; the list was refreshed from the server."
         ),
     });
 

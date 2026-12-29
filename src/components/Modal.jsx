@@ -2,13 +2,8 @@ import { useEffect } from "react";
 import Button from "./ui/Button";
 import styles from "./Modal.module.css";
 
-export default function Modal({
-  text,
-  confirmLabel,
-  danger,
-  onConfirm,
-  onCancel,
-}) {
+export default function Modal({ text, confirmLabel, danger, onConfirm, onCancel }) {
+  // بستن با کلید Escape
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onCancel();
     window.addEventListener("keydown", onKey);
@@ -17,24 +12,12 @@ export default function Modal({
 
   return (
     <div className={styles.backdrop} onClick={onCancel}>
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className={styles.icon} aria-hidden="true">
-          {danger ? "⚠️" : "📝"}
-        </div>
+      <div className={styles.modal} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <p className={styles.text}>{text}</p>
         <p>Are you sure?</p>
         <div className={styles.actions}>
-          <Button variant={danger ? "danger" : "primary"} onClick={onConfirm}>
-            {confirmLabel}
-          </Button>
-          <Button variant="ghost" onClick={onCancel}>
-            Cancel
-          </Button>
+          <Button variant={danger ? "danger" : "primary"} onClick={onConfirm}>{confirmLabel}</Button>
+          <Button variant="ghost" onClick={onCancel}>Cancel</Button>
         </div>
       </div>
     </div>

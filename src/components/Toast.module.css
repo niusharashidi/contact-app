@@ -1,39 +1,9 @@
 .toast {
-  position: fixed;
-  z-index: 11;
-  top: calc(14px + env(safe-area-inset-top, 0px));
-  left: 16px;
-  right: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-  background: var(--white);
-  color: var(--b1);
-  border: 1px solid var(--b3);
-  border-inline-start: 5px solid var(--b2);
-  border-radius: var(--r);
-  box-shadow: var(--shadow-lg);
-  animation: pop 0.2s ease-in-out;
+  position: fixed; z-index: 11; top: calc(14px + env(safe-area-inset-top, 0px)); left: 16px; right: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px;
+  background: var(--white); color: var(--b1); border: 1px solid var(--b3); border-inline-start: 5px solid var(--b2);
+  border-radius: var(--r); box-shadow: var(--shadow-lg); animation: pop .2s ease-in-out;
 }
-.close {
-  border: none;
-  background: none;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: var(--t);
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(6px);
-  }
-}
-@media (min-width: 640px) {
-  .toast {
-    right: auto;
-    left: 24px;
-    max-width: 420px;
-  }
-}
+.close { border: none; background: none; font-size: .9rem; cursor: pointer; transition: var(--t); }
+@keyframes pop { from { opacity: 0; transform: scale(.95) translateY(6px); } }
+@media (min-width: 640px) { .toast { right: auto; left: 24px; max-width: 420px; } }

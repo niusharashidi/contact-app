@@ -7,7 +7,5 @@ function useRequired(ctx, name) {
   return value;
 }
 
-export const useContactsState = () =>
-  useRequired(StateContext, "useContactsState");
-export const useContactsActions = () =>
-  useRequired(ActionsContext, "useContactsActions");
+export const useContactsState = () => useRequired(StateContext, "useContactsState");
+export const useContactsActions = () => useRequired(ActionsContext, "useContactsActions");

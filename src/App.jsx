@@ -11,6 +11,7 @@ import useConfirm from "./hooks/useConfirm";
 import useContactHandlers from "./hooks/useContactHandlers";
 import { toFormValues } from "./utils/contact";
 
+// App فقط هماهنگ‌کننده است: انتخاب صفحه (لیست یا فرم) و اتصال بخش‌های اصلی.
 function AppContent() {
   const { items: contacts, status } = useContactsState();
   const { loadContacts } = useContactsActions();
@@ -19,26 +20,14 @@ function AppContent() {
   const [editing, setEditing] = useState(undefined); // undefined: لیست | null: فرم افزودن | object: فرم ویرایش
 
   const showList = () => setEditing(undefined);
-  const { save, remove, removeMany } = useContactHandlers({
-    ask,
-    notify,
-    editing,
-    onSaved: showList,
-  });
+  const { save, remove, removeMany } = useContactHandlers({ ask, notify, editing, onSaved: showList });
 
-  if (status !== "ready")
-    return <StatusScreen status={status} onRetry={loadContacts} />;
+  if (status !== "ready") return <StatusScreen status={status} onRetry={loadContacts} />;
 
   return (
     <>
       {editing === undefined ? (
-        <ContactList
-          contacts={contacts}
-          onAdd={() => setEditing(null)}
-          onEdit={setEditing}
-          onDelete={remove}
-          onDeleteMany={removeMany}
-        />
+        <ContactList contacts={contacts} onAdd={() => setEditing(null)} onEdit={setEditing} onDelete={remove} onDeleteMany={removeMany} />
       ) : (
         <ContactForm
           key={editing?.id ?? "new"}

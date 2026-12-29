@@ -29,9 +29,9 @@ A mobile-first contact manager built with **React** and **Vite**. Data is stored
 src/
 ├── api/            # fetch calls to json-server
 ├── components/
-│   ├── ui/         # shared Button and Input
+│   ├── ui/         # shared Button, Input and Icon
 │   └── ...         # ContactList, ContactItem, ContactForm, FormField, Toolbar,
-│                   # Modal, Toast, PageHeader, StatusScreen
+│                   # Modal, Toast, Hero, PageHeader, StatusScreen
 ├── context/        # reducer, contexts and provider
 ├── hooks/          # useToast, useConfirm, useContactHandlers
 ├── utils/          # Yup schema, search and helpers

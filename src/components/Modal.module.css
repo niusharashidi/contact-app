@@ -1,74 +1,16 @@
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(44, 85, 112, 0.4);
-  backdrop-filter: blur(4px);
-  animation: fade 0.2s ease-in-out;
-}
-.modal {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  padding: 28px 20px 20px;
-  overflow: hidden;
-  text-align: center;
-  background: var(--white);
-  border-radius: var(--r);
-  box-shadow: var(--shadow-lg);
-  animation: pop 0.2s ease-in-out;
-}
-.modal::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 6px;
-  background: linear-gradient(90deg, var(--c2), var(--b2));
-}
-.modal p {
-  margin: 0 0 8px;
-}
-.icon {
-  margin-bottom: 8px;
-  font-size: 2.6rem;
-}
-.text {
-  color: var(--c1);
-  font-weight: 500;
-}
-.actions {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 10px;
-  margin-top: 20px;
-}
-.actions > button {
-  width: 100%;
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(6px);
-  }
-}
+.backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(44, 85, 112, .4); backdrop-filter: blur(4px); animation: fade .2s ease-in-out; }
+.modal { position: relative; width: 100%; max-width: 480px; padding: 28px 20px 20px; overflow: hidden; text-align: center; background: var(--white); border-radius: var(--r); box-shadow: var(--shadow-lg); animation: pop .2s ease-in-out; }
+.modal::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, var(--c2), var(--b2)); }
+.modal p { margin: 0 0 8px; }
+.icon { margin-bottom: 8px; font-size: 2.6rem; }
+.text { color: var(--c1); font-weight: 500; }
+/* موبایل: دکمهٔ اصلی پایین و نزدیک انگشت */
+.actions { display: flex; flex-direction: column-reverse; gap: 10px; margin-top: 20px; }
+.actions > button { width: 100%; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.95) translateY(6px); } }
 @media (min-width: 640px) {
-  .modal {
-    padding: 36px 32px 28px;
-  }
-  .actions {
-    flex-direction: row;
-    justify-content: center;
-  }
-  .actions > button {
-    width: auto;
-    min-width: 140px;
-  }
+  .modal { padding: 36px 32px 28px; }
+  .actions { flex-direction: row; justify-content: center; }
+  .actions > button { width: auto; min-width: 140px; }
 }

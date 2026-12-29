@@ -1,99 +1,40 @@
 /* استایل سراسری: فونت، متغیرهای رنگ و ریست. استایل هر کامپوننت در فایل .module.css خودش است. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap");
 
 :root {
   /* صورتی */
-  --c1: #8b3f56;
-  --c2: #b4556e;
-  --c3: #d17c8e;
-  --c4: #e29cab;
-  --c5: #f1b7c1;
-  --c6: #f7d1d6;
-  --c7: #fbe7ea;
-  --c8: #fff5f7;
+  --c1: #8B3F56; --c2: #B4556E; --c3: #D17C8E; --c4: #E29CAB;
+  --c5: #F1B7C1; --c6: #F7D1D6; --c7: #FBE7EA; --c8: #FFF5F7;
   /* آبی */
-  --b1: #2c5570;
-  --b2: #3f7596;
-  --b3: #8dbbd6;
-  --b4: #dcebf4;
-  --b5: #f2f8fc;
+  --b1: #2C5570; --b2: #3F7596; --b3: #8DBBD6; --b4: #DCEBF4; --b5: #F2F8FC;
   /* خنثی */
-  --white: #fff;
-  --text: #3a2a31;
-  --muted: #7d6b72;
-  --line: #eadfe3;
-  --danger: #d64545;
+  --white: #fff; --text: #3a2a31; --muted: #7d6b72; --line: #eadfe3; --danger: #d64545;
   /* شکل */
   --r: 20px;
   --t: all 0.2s ease-in-out;
-  --shadow-sm: 0 2px 8px rgba(60, 40, 50, 0.08);
-  --shadow: 0 8px 24px rgba(60, 40, 50, 0.12);
-  --shadow-lg: 0 16px 40px rgba(60, 40, 50, 0.2);
+  --shadow-sm: 0 2px 8px rgba(60, 40, 50, .08);
+  --shadow: 0 8px 24px rgba(60, 40, 50, .12);
+  --shadow-lg: 0 16px 40px rgba(60, 40, 50, .2);
 }
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-html {
-  -webkit-text-size-adjust: 100%;
-}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   display: block;
   margin: 0;
   min-height: 100dvh;
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Tahoma,
-    sans-serif;
+  font-family: "Poppins", "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   color: var(--text);
   background:
     radial-gradient(circle at 100% 0, var(--c7) 0, transparent 50%),
     radial-gradient(circle at 0 100%, var(--b4) 0, transparent 50%),
     var(--white);
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: 5px;
-  z-index: 20;
-  background: linear-gradient(90deg, var(--c2), var(--b2));
-}
-#root {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  text-align: start;
-}
-:focus-visible {
-  outline: 3px solid var(--b3);
-  outline-offset: 2px;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: 5px; z-index: 20; background: linear-gradient(90deg, var(--c2), var(--b2)); }
+#root { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; text-align: start; }
+:focus-visible { outline: 3px solid var(--b3); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-button,
-input,
-textarea,
-select,
-a {
-  transition: var(--t);
-}
+/* ترنزیشن یکسان برای همهٔ المان‌های تعاملی */
+button, input, textarea, select, a { transition: var(--t); }

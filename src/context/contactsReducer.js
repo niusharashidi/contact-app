@@ -21,17 +21,9 @@ export function contactsReducer(state, action) {
     case ACTIONS.ADD:
       return { ...state, items: [...state.items, action.payload] };
     case ACTIONS.UPDATE:
-      return {
-        ...state,
-        items: state.items.map((c) =>
-          c.id === action.payload.id ? action.payload : c,
-        ),
-      };
+      return { ...state, items: state.items.map((c) => (c.id === action.payload.id ? action.payload : c)) };
     case ACTIONS.REMOVE:
-      return {
-        ...state,
-        items: state.items.filter((c) => !action.payload.includes(c.id)),
-      };
+      return { ...state, items: state.items.filter((c) => !action.payload.includes(c.id)) };
     default:
       return state;
   }

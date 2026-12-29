@@ -1,56 +1,13 @@
-.toolbar {
-  position: sticky;
-  top: 12px;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding: 12px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  box-shadow: var(--shadow);
-}
-.search {
-  flex: 1 1 140px;
-  min-width: 0;
-}
-.actions {
-  display: flex;
-  flex-shrink: 0;
-  gap: 10px;
-}
+.toolbar { position: sticky; top: 12px; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.search { flex: 1 1 140px; min-width: 0; }
+.actions { display: flex; flex-shrink: 0; gap: 10px; }
 @media (min-width: 640px) {
-  .toolbar {
-    padding: 14px 16px;
-  }
+  .toolbar { padding: 14px 16px; }
 }
-@media (min-width: 1024px) {
-  .toolbar {
-    top: 16px;
-  }
-}
-.plus {
-  position: relative;
-  width: 24px;
-  height: 24px;
-}
-.plus::before,
-.plus::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  background: var(--white);
-  border-radius: var(--r);
-}
-.plus::before {
-  width: 24px;
-  height: 4px;
-}
-.plus::after {
-  width: 4px;
-  height: 24px;
-}
+@media (min-width: 1024px) { .toolbar { top: 16px; } }
+
+/* علامت + سفید که با CSS کشیده می‌شود (مستقل از فونت و ایموجی) */
+.plus { position: relative; width: 24px; height: 24px; }
+.plus::before, .plus::after { content: ""; position: absolute; inset: 0; margin: auto; background: var(--white); border-radius: var(--r); }
+.plus::before { width: 24px; height: 4px; }
+.plus::after { width: 4px; height: 24px; }
